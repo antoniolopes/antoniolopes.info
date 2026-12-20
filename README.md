@@ -65,7 +65,7 @@ Keep the keynote and other appearance lists ordered by year, newest first. Inclu
 
 Each content page has a title, description, canonical URL, language alternatives, social-sharing metadata and JSON-LD. Update these alongside visible content, keeping the shared `Person` identifier (`https://www.antoniolopes.info/#person`) consistent. Dark mode follows the system preference through CSS and works without JavaScript.
 
-All pages explicitly use the square `images/alopes.png` portrait (263 × 263 pixels) as the favicon and touch icon. The icon URLs include a content-hash version to refresh cached icons. If replacing the portrait, preserve its square proportions and update the icon sizes and version in every `.html` and `.shtml` page.
+All pages explicitly use the square `images/alopes.png` portrait (263 × 263 pixels) as the favicon and touch icon. The icon URLs include a content-hash version to refresh cached icons. The root-level `favicon.ico` uses the same portrait at 16 × 16, 32 × 32 and 48 × 48 pixels as a fallback and is included in deployments. If replacing the portrait, preserve its square proportions, regenerate `favicon.ico`, and update the icon sizes and version in every `.html` and `.shtml` page.
 
 Scientific profile links use `/alsl/en` or `/alsl/pt` on Ciência_Iscte to match the page language. Links from individual talks should lead to a specific event page, talk record or recording. If no direct source is available, keep the entry as plain text. External links open in a new tab, with a visible indicator and a translated screen-reader warning.
 
