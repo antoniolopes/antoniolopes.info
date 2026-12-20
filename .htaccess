@@ -1,0 +1,20 @@
+# Redirect the alternate hostname to the canonical HTTPS URL.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^antoniolopes\.info$ [NC]
+RewriteRule ^ https://www.antoniolopes.info%{REQUEST_URI} [R=301,L]
+
+# Revalidate HTML so updated pages reference the latest versioned stylesheet.
+<FilesMatch "\.(?:html|shtml)$">
+    Header always set Cache-Control "no-cache"
+</FilesMatch>
+
+# Use local documents so error responses retain their original HTTP status.
+AddType text/html .shtml
+ErrorDocument 400 /400.shtml
+ErrorDocument 401 /401.shtml
+ErrorDocument 403 /403.shtml
+ErrorDocument 404 /404.shtml
+ErrorDocument 500 /500.shtml
+ErrorDocument 502 /502.shtml
+ErrorDocument 503 /503.shtml
+ErrorDocument 504 /504.shtml

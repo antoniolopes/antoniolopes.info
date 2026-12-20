@@ -75,7 +75,9 @@ shutil.copytree(source, build, dirs_exist_ok=True, ignore=shutil.ignore_patterns
 stylesheet = build / 'css/index.css'
 version = datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S') + '-' + hashlib.sha256(stylesheet.read_bytes()).hexdigest()[:12]
 count = 0
-for page in build.rglob('*.html'):
+for page in build.rglob('*'):
+    if not page.is_file() or page.suffix not in {'.html', '.shtml'}:
+        continue
     html = page.read_text(encoding='utf-8')
     updated, matches = re.subn(r'(?P<prefix>\bhref=[\"\x27])/css/index\.css(?:\?[^\"\x27]*)?(?P<quote>[\"\x27])',
         lambda match: match['prefix'] + '/css/index.css?v=' + version + match['quote'], html)
